@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Werkwijze — ADV Transport · Van aanvraag tot levering</title>
+  <meta name="description" content="Onze werkwijze in vier stappen: aanvraag, inplannen, ophalen & rijden, bevestigd geleverd."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #FFFFFF; font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; color: #121418; }
+    ::selection { background: #C9A24B; color: #121418; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #EEECE7; }
+    ::-webkit-scrollbar-thumb { background: #C9A24B; }
+    ::-webkit-scrollbar-thumb:hover { background: #A47F2C; }
+    select { cursor: pointer; }
+    option { color: #121418; }
+  </style>
+</head>
+<body>
+  <div id="root" data-page="werkwijze"></div>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!window.lucide || !window.lucide.icons) return;
+      const icons = window.lucide.icons;
+      const makeReactIcon = (iconNode) => ({ size = 20, strokeWidth = 2, style = {}, className = '' }) => {
+        const [, attrs, children] = ['svg', iconNode[1] || {}, iconNode[2] || []];
+        const defaults = { xmlns: 'http://www.w3.org/2000/svg', width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth, strokeLinecap: 'round', strokeLinejoin: 'round' };
+        return React.createElement('svg', { ...defaults, style, className }, (children || []).map((c, i) => React.createElement(c[0], { key: i, ...c[1] })));
+      };
+      const toPascal = (s) => s.split('-').map(p => p[0].toUpperCase() + p.slice(1)).join('');
+      const out = {};
+      for (const k in icons) out[toPascal(k)] = makeReactIcon(icons[k]);
+      window.lucide = out;
+    });
+  </script>
+  <script type="text/babel" data-presets="react" src="components.jsx"></script>
+</body>
+</html>
